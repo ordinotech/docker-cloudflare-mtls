@@ -1,0 +1,21 @@
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    restart: always
+    ports:
+      - "8081:80"
+    volumes:
+      - vaultwarden_data:/data
+    environment:
+      - DOMAIN=https://vault.example.com
+      - EXPERIMENTAL_CLIENT_FEATURE_FLAGS=mutual-tls
+    networks:
+      - web
+
+volumes:
+  vaultwarden_data:
+
+networks:
+  web:
+    external: true

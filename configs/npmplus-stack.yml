@@ -1,0 +1,22 @@
+services:
+  npmplus:
+    image: zoeyvid/npmplus:latest
+    container_name: npmplus
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+      - "81:81"   # interface d'administration
+    volumes:
+      - npmplus_data:/data
+    environment:
+      - TZ=America/Toronto
+    networks:
+      - web
+
+volumes:
+  npmplus_data:
+
+networks:
+  web:
+    external: true
